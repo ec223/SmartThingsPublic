@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tank Game</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #1a1a1a;
+            font-family: Arial, sans-serif;
+            color: #fff;
+        }
+        #gameCanvas {
+            border: 3px solid #444;
+            background-color: #2a2a2a;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+        }
+        .info {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+        .controls {
+            margin-top: 10px;
+            text-align: center;
+            line-height: 1.8;
+        }
+        .score {
+            font-size: 24px;
+            font-weight: bold;
+            color: #00ff00;
+        }
+        #gameOver {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0, 0, 0, 0.9);
+            padding: 30px;
+            border-radius: 10px;
+            display: none;
+            text-align: center;
+        }
+        #gameOver h2 {
+            color: #ff4444;
+            margin-top: 0;
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px 30px;
+            font-size: 18px;
+            background-color: #00aa00;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #00cc00;
+        }
+    </style>
+</head>
+<body>
+    <h1>2D Tank Battle</h1>
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+    <div class="info">
+        <div class="score">Score: <span id="score">0</span></div>
+        <div class="controls">
+            <strong>Controls:</strong><br>
+            Arrow Keys / WASD - Move<br>
+            Space - Shoot<br>
+            Destroy enemy tanks to score points!
+        </div>
+    </div>
+    <div id="gameOver">
+        <h2>Game Over!</h2>
+        <p class="score">Final Score: <span id="finalScore">0</span></p>
+        <button onclick="restartGame()">Play Again</button>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
